@@ -1,0 +1,45 @@
+[workspace]
+resolver = "3"
+members = ["crates/*"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.90"
+publish = false
+
+[workspace.dependencies]
+repacore-core = { path = "crates/core" }
+repacore-classic = { path = "crates/classic" }
+repacore-entropy = { path = "crates/entropy" }
+repacore-avc = { path = "crates/avc" }
+repacore-dag = { path = "crates/dag" }
+repacore-experimental = { path = "crates/experimental" }
+repacore-mp4 = { path = "crates/mp4" }
+repacore-reference = { path = "crates/reference" }
+repacore-gpu = { path = "crates/gpu" }
+repacore-math = { path = "crates/math" }
+repacore-grammar = { path = "crates/grammar" }
+repacore-delta = { path = "crates/delta" }
+thiserror = "2"
+anyhow = "1"
+sha2 = "0.11"
+crc32fast = "1"
+memmap2 = "0.9"
+proptest = { version = "1", default-features = false, features = ["std"] }
+
+[workspace.lints.rust]
+unsafe_op_in_unsafe_fn = "deny"
+
+[workspace.lints.clippy]
+all = { level = "deny", priority = -1 }
+needless_range_loop = "allow" # index loops mirror the standard's notation in codec kernels
+too_many_arguments = "allow"
+
+[profile.release]
+lto = "thin"
+codegen-units = 4
+debug = "line-tables-only"
+
+[profile.test]
+opt-level = 2 # codec tests are unusable at opt-level 0

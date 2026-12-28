@@ -1,0 +1,18 @@
+[package]
+name = "repacore-entropy"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[dependencies]
+repacore-core.workspace = true
+zstd = "0.13"
+liblzma = "0.4"
+brotli = "8"
+
+[dev-dependencies]
+proptest.workspace = true
+
+[lints]
+workspace = true

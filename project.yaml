@@ -1,0 +1,5 @@
+name: kubvers-repacore
+stack: rust
+status: research
+version: 0.1.0
+description: Lossless compression research engine based on the Jan Sloot patents, offline CLI

@@ -1,0 +1,13 @@
+/target
+/reports/work
+*.krc
+*.tmp
+
+# KubGen secret baseline
+.env
+.env.*
+!.env.example
+*.token
+*.account
+*.pem
+*.key

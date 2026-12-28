@@ -1,0 +1,38 @@
+[package]
+name = "repacore-cli"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[[bin]]
+name = "repacore"
+path = "src/main.rs"
+
+[features]
+# GPU search in `analyze --gpu`.
+gpu = ["repacore-gpu/wgpu"]
+
+[dependencies]
+repacore-core.workspace = true
+repacore-classic.workspace = true
+repacore-dag.workspace = true
+repacore-entropy.workspace = true
+repacore-experimental.workspace = true
+repacore-gpu.workspace = true
+repacore-math.workspace = true
+repacore-mp4.workspace = true
+repacore-reference.workspace = true
+anyhow.workspace = true
+clap = { version = "4", features = ["derive"] }
+indicatif = "0.18"
+libc = "0.2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+zstd = { version = "0.13", features = ["zstdmt"] }
+liblzma = "0.4"
+brotli = "8"
+lz4_flex = "0.11"
+
+[lints]
+workspace = true
